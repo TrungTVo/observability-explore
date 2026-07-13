@@ -1,0 +1,26 @@
+{
+    "name": "observability-explore",
+    "version": "1.0.0",
+    "scripts": {
+        "build": "sh build.sh",
+        "start": "node --import ./dist/instrumentation.js dist/index.js"
+    },
+    "keywords": [],
+    "author": "Trung Vo",
+    "license": "ISC",
+    "description": "Explore observability data with OpenTelemetry",
+    "dependencies": {
+        "@opentelemetry/api": "^1.9.1",
+        "@opentelemetry/auto-instrumentations-node": "^0.78.0",
+        "@opentelemetry/sdk-metrics": "^2.9.0",
+        "@opentelemetry/sdk-node": "^0.220.0",
+        "@opentelemetry/sdk-trace-node": "^2.9.0",
+        "express": "^5.2.1"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.1.1",
+        "ts-node": "^10.9.2",
+        "typescript": "^7.0.2"
+    }
+}
