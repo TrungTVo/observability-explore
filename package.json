@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "scripts": {
         "build": "sh build.sh",
-        "start": "node --import ./dist/instrumentation.js dist/index.js"
+        "start": "node --import ./dist/otel/instrumentation.js dist/src/index.js"
     },
     "keywords": [],
     "author": "Trung Vo",
