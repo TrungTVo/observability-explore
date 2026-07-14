@@ -31,10 +31,3 @@ scrape_configs:
         # The label name is added as a label `label_name=<label_value>` to any timeseries scraped from this config.
         labels:
           app: "prometheus"
-
-  # node express server to monitor request, response latency, etc.
-  - job_name: "node-express-server"
-    static_configs:
-      - targets: [ "node-express-server:9464" ]
-        labels:
-          app: "node-express-server"

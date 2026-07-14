@@ -11,6 +11,7 @@ services:
       - '--web.console.libraries=/etc/prometheus/console_libraries'
       - '--web.console.templates=/etc/prometheus/consoles'
       - '--web.enable-lifecycle'
+      - '--web.enable-otlp-receiver'
     volumes:
       - ./prometheus/:/etc/prometheus/:ro
       - prometheus-data:/prometheus
@@ -28,7 +29,6 @@ services:
       dockerfile: node-express-server/Dockerfile
     ports:
       - "3000:3000"
-      - "9464:9464"
     networks:
       - monitoring
 

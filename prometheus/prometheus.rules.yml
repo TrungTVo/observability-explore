@@ -4,8 +4,8 @@ groups:
   - record: http_route_statuscode:request_count
     expr: |
       sum by (http_route, http_status_code) (
-        http_server_duration_count{
-          net_host_port!="9464",
+        http_server_duration_milliseconds_count{
+          net_host_port="3000",
           http_route!="/favicon.ico",
           http_status_code=~"200|500|304"
         }
@@ -14,8 +14,8 @@ groups:
     expr: |
       sum by (http_route, http_status_code) (
         rate(
-          http_server_duration_count{
-            net_host_port!="9464",
+          http_server_duration_milliseconds_count{
+            net_host_port="3000",
             http_route!="/favicon.ico",
             http_status_code=~"200|500|304"
           }
@@ -26,8 +26,8 @@ groups:
     expr: |
       sum by (http_route) (
         rate(
-          http_server_duration_count{
-            net_host_port!="9464",
+          http_server_duration_milliseconds_count{
+            net_host_port="3000",
             http_route!="/favicon.ico",
             http_status_code=~"5.."
           }
@@ -37,8 +37,8 @@ groups:
       /
       sum by (http_route) (
         rate(
-          http_server_duration_count{
-            net_host_port!="9464",
+          http_server_duration_milliseconds_count{
+            net_host_port="3000",
             http_route!="/favicon.ico",
             http_status_code=~"200|500|304"
           }
@@ -49,8 +49,8 @@ groups:
     expr: |
       histogram_quantile(0.95, sum by (http_route, http_status_code, le) (
         rate(
-          http_server_duration_bucket{
-            net_host_port!="9464",
+          http_server_duration_milliseconds_bucket{
+            net_host_port="3000",
             http_route!="/favicon.ico",
             http_status_code=~"200|500|304"
           }
