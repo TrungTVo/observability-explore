@@ -1,3 +1,5 @@
+set -e
+
 echo "Building and packaging the project..."
 
 # Build the TypeScript code, it will create dist/ folder with the compiled JavaScript code
