@@ -1,0 +1,59 @@
+groups:
+- name: http_response_metrics
+  rules:
+  - record: http_route_statuscode:request_count
+    expr: |
+      sum by (http_route, http_status_code) (
+        http_server_duration_count{
+          net_host_port!="9464",
+          http_route!="/favicon.ico",
+          http_status_code=~"200|500|304"
+        }
+      )
+  - record: http_route_statuscode:request_traffic:rate5m
+    expr: |
+      sum by (http_route, http_status_code) (
+        rate(
+          http_server_duration_count{
+            net_host_port!="9464",
+            http_route!="/favicon.ico",
+            http_status_code=~"200|500|304"
+          }
+          [5m]
+        )
+      )
+  - record: http_route_statuscode:error_rate:rate5m
+    expr: |
+      sum by (http_route) (
+        rate(
+          http_server_duration_count{
+            net_host_port!="9464",
+            http_route!="/favicon.ico",
+            http_status_code=~"5.."
+          }
+          [5m]
+        )
+      )
+      /
+      sum by (http_route) (
+        rate(
+          http_server_duration_count{
+            net_host_port!="9464",
+            http_route!="/favicon.ico",
+            http_status_code=~"200|500|304"
+          }
+          [5m]
+        )
+      )
+  - record: http_route_statuscode:request_latency:p95:rate5m
+    expr: |
+      histogram_quantile(0.95, sum by (http_route, http_status_code, le) (
+        rate(
+          http_server_duration_bucket{
+            net_host_port!="9464",
+            http_route!="/favicon.ico",
+            http_status_code=~"200|500|304"
+          }
+          [5m]
+        )
+      ))

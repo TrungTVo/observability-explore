@@ -1,0 +1,40 @@
+services:
+  
+  prometheus:
+    image: prom/prometheus:v3.11.2
+    container_name: prometheus-ctn
+    hostname: prometheus
+    restart: unless-stopped
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./prometheus/:/etc/prometheus/:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - monitoring
+
+  node-express-server:
+    image: node-express-server:latest
+    hostname: node-express-server
+    container_name: node-express-server
+    build:
+      context: .
+      dockerfile: node-express-server/Dockerfile
+    ports:
+      - "3000:3000"
+      - "9464:9464"
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
+    driver: bridge
+
+volumes:
+  prometheus-data:
