@@ -41,7 +41,7 @@ flowchart LR
 
 ## How metrics are collected and exported
 
-1. The application starts with `otel/instrumentation.ts` loaded through Node's
+1. The application starts with `node-express-server/otel/instrumentation.ts` loaded through Node's
    `--import` option. This registers OpenTelemetry before Express is loaded.
 2. The Node auto-instrumentations observe incoming HTTP and Express request
    lifecycles without requiring metrics code in each route.
@@ -144,4 +144,3 @@ The same query can be sent through the Prometheus HTTP API:
 curl -G 'http://localhost:9090/api/v1/query' \
   --data-urlencode 'query={__name__=~"http_.*"}'
 ```
-
