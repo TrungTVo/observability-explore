@@ -39,7 +39,7 @@ flowchart LR
 
 ## How metrics are collected
 
-1. The application starts with `otel/instrumentation.ts` loaded by Node's
+1. The application starts with `node-express-server/otel/instrumentation.ts` loaded by Node's
    `--import` option, so instrumentation is registered before Express is loaded.
 2. OpenTelemetry's Node auto-instrumentations observe the incoming HTTP and
    Express request lifecycle without requiring metrics code in each route.

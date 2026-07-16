@@ -5,7 +5,7 @@ COPY node-express-server/package*.json ./
 RUN npm ci
 COPY node-express-server/tsconfig.json node-express-server/build.sh ./
 COPY node-express-server/src ./src
-COPY otel /usr/app/otel
+COPY node-express-server/otel ./otel
 RUN npm run build
 
 # stage 2: production
