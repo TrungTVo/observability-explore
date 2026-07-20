@@ -5,6 +5,15 @@
 docker compose up -d
 ```
 
+Open the local services:
+
+- Grafana: http://localhost:3001 (default login: `admin` / `admin`)
+- Prometheus: http://localhost:9090
+- Node/Express server: http://localhost:3000
+
+Grafana is provisioned with Prometheus as its default data source and includes the
+**Observability Explore / Node Express Overview** dashboard.
+
 ## Generate demo traffic
 ```bash
 cd node-express-server

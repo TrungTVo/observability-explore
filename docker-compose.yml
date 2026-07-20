@@ -20,6 +20,22 @@ services:
     networks:
       - monitoring
 
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana-ctn
+    hostname: grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3001:3000"
+    networks:
+      - monitoring
+
   otlp-collector:
     image: otel/opentelemetry-collector:0.156.0
     container_name: otlp-collector
@@ -54,3 +70,4 @@ networks:
 
 volumes:
   prometheus-data:
+  grafana-data:
